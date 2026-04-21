@@ -1,12 +1,13 @@
 CC ?= gcc
-CFLAGS ?= -Wall -Wextra -O2 -g
-LDFLAGS ?=
+CFLAGS ?= -Wall -Wextra -O2 -g -I./include
+LDFLAGS ?= -lpthread
 
 SRCDIR = src
 OBJDIR = obj
 BINDIR = bin
+INCDIR = include
 
-TARGET = $(BINDIR)/$(notdir $(shell pwd))
+TARGET = $(BINDIR)/zhttpd
 SOURCES = $(wildcard $(SRCDIR)/*.c)
 OBJECTS = $(SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 
@@ -27,7 +28,12 @@ clean:
 
 test:
 	@echo "Running tests..."
-	@# 添加测试命令
+	@# Add test commands here
 
 run: $(TARGET)
 	$(TARGET)
+
+install: $(TARGET)
+	install -m 755 $(TARGET) /usr/local/bin/
+
+.PHONY: all clean test run install
