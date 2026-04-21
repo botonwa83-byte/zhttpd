@@ -1,0 +1,28 @@
+# 编译输出
+*.o
+*.so
+*.a
+*.dylib
+*.exe
+
+# 构建目录
+build/
+dist/
+target/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# 临时文件
+*.tmp
+*.log
+.DS_Store
+
+# 测试覆盖率
+coverage/
+*.gcov
+*.gcda
+*.gcno
